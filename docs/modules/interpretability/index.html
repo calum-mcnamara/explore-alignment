@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mechanistic Interpretability &amp; Representations — Explore Alignment</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+  <link rel="stylesheet" href="../../assets/styles/main.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('ea-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+<div class="book-shell">
+  <aside class="sidebar-primary" id="sidebar-primary" aria-label="Book navigation">
+  <div class="sidebar-top">
+    <a class="book-brand" href="../../index.html">
+      <div class="book-emblem" aria-hidden="true">◇</div>
+      <div class="book-brand-text">
+        <div class="book-brand-title">Explore Alignment</div>
+        <div class="book-brand-sub">Interactive Textbook</div>
+      </div>
+    </a>
+    <div class="sidebar-search-wrap">
+      <input type="search" id="sidebar-search" class="sidebar-search" placeholder="Search chapters..." aria-label="Search chapters" />
+      <kbd class="search-kbd">/</kbd>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-root">
+      <a class="nav-link nav-root-link" href="../../index.html">Explore Alignment</a>
+    </div>
+    <div class="nav-part"><div class="nav-part-title">Part I · Foundations</div><ul class="nav-list"><li class="nav-item" data-search="from next-token prediction to assistants pretraining sft rlhf rlvr"><a class="nav-link" href="../../modules/llm-post-training/index.html">From Next-Token Prediction to Assistants</a></li><li class="nav-item" data-search="specification vs. generalization goodhart&#x27;s law outer alignment inner alignment"><a class="nav-link" href="../../modules/goodhart-and-specification/index.html">Specification vs. Generalization</a></li></ul></div><div class="nav-part"><div class="nav-part-title">Part II · Preferences, Rewards, and Optimization Failure</div><ul class="nav-list"><li class="nav-item" data-search="learning from human preferences rlhf dpo bradley-terry"><a class="nav-link" href="../../modules/preference-learning/index.html">Learning from Human Preferences</a></li><li class="nav-item" data-search="incentives &amp; reward tampering causal influence diagrams reward tampering"><a class="nav-link" href="../../modules/incentives-and-tampering/index.html">Incentives &amp; Reward Tampering</a></li></ul></div><div class="nav-part"><div class="nav-part-title">Part III · Agency, Goals, and Strategic Risk</div><ul class="nav-list"><li class="nav-item" data-search="instrumental convergence &amp; power-seeking power mdps orthogonality"><a class="nav-link" href="../../modules/instrumental-convergence/index.html">Instrumental Convergence &amp; Power-Seeking</a></li><li class="nav-item" data-search="deception, scheming, and corrigibility scheming off-switch game corrigibility"><a class="nav-link" href="../../modules/deception-and-corrigibility/index.html">Deception, Scheming, and Corrigibility</a></li></ul></div><div class="nav-part"><div class="nav-part-title">Part IV · Transparency, Oversight, and Measurement</div><ul class="nav-list"><li class="nav-item" data-search="mechanistic interpretability &amp; representations superposition circuits steering"><a class="nav-link is-active" href="../../modules/interpretability/index.html">Mechanistic Interpretability &amp; Representations</a></li><li class="nav-item" data-search="scalable oversight, cot monitoring, and control debate cot ai control"><a class="nav-link" href="../../modules/oversight-and-control/index.html">Scalable Oversight, CoT Monitoring, and Control</a></li><li class="nav-item" data-search="alignment evaluation as measurement construct validity llm-as-a-judge"><a class="nav-link" href="../../modules/eval-as-measurement/index.html">Alignment Evaluation as Measurement</a></li></ul></div><div class="nav-part"><div class="nav-part-title">Part V · Normative Alignment &amp; Living with Advanced AI</div><ul class="nav-list"><li class="nav-item" data-search="alignment to what? and whose values? gabriel (2020) social choice veil of ignorance"><a class="nav-link" href="../../modules/normative-pluralism/index.html">Alignment to What? And Whose Values?</a></li><li class="nav-item" data-search="relationships, multi-agent dynamics, and structural risk multi-agent gradual disempowerment"><a class="nav-link" href="../../modules/structural-risk/index.html">Relationships, Multi-Agent Dynamics, and Structural Risk</a></li></ul></div>
+  </nav>
+</aside>
+
+  <div class="book-main-col">
+    <header class="topbar">
+      <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle chapter sidebar" title="Toggle sidebar">☰</button>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark mode">◐</button>
+      </div>
+    </header>
+
+    <div class="content-wrap">
+      <main class="article-main">
+        <article class="book-article">
+          <h1 class="page-title">Mechanistic Interpretability &amp; Representations</h1>
+          <p class="page-author">Chapter 7 · Alignment Techniques</p>
+          <p class="placeholder-note">Chapter not yet written.</p>
+        </article>
+
+        <nav class="pager-nav" aria-label="Chapter navigation">
+          <a class="pager-card pager-prev" href="../deception-and-corrigibility/index.html"><span class="pager-dir">← Previous</span><span class="pager-title">Deception, Scheming, and Corrigibility</span></a>
+          <a class="pager-card pager-next" href="../oversight-and-control/index.html"><span class="pager-dir">Next →</span><span class="pager-title">Scalable Oversight, CoT Monitoring, and Control</span></a>
+        </nav>
+
+        <footer class="book-footer">
+          Explore Alignment · Calum McNamara
+        </footer>
+      </main>
+
+      <aside class="sidebar-secondary" aria-label="On this page">
+        <div class="toc-sticky">
+          <div class="toc-heading">≡ Contents</div>
+          <p class="toc-empty">No sections yet.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+<script src="../../assets/js/book.js"></script>
+
+</body>
+</html>
