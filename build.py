@@ -60,6 +60,20 @@ def render_markdown(md: str) -> tuple[str, list[tuple[int, str, str]]]:
             out.append(f'<section class="lab-shell" data-widget="{wm.group(1)}"></section>')
             i += 1
             continue
+        if rm := re.match(r"^:::refresher\s+(.+)$", s):
+            title = render_inline(rm.group(1).strip())
+            body_lines: list[str] = []
+            i += 1
+            while i < n and lines[i].strip() != ":::":
+                body_lines.append(lines[i])
+                i += 1
+            if i < n and lines[i].strip() == ":::":
+                i += 1
+            inner, _ = render_markdown("\n".join(body_lines))
+            out.append(
+                f'<details class="refresher"><summary>{title}</summary><div class="refresher-body">{inner}</div></details>'
+            )
+            continue
         if hm := re.match(r"^(#{1,4})\s+(.+)$", s):
             lvl = len(hm.group(1))
             raw = hm.group(2).strip()
@@ -92,8 +106,16 @@ def render_markdown(md: str) -> tuple[str, list[tuple[int, str, str]]]:
                 i += 1
             out.append(f'<ul>{"".join(items)}</ul>')
             continue
+        if re.match(r"^\d+\.\s+", s):
+            items = []
+            while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
+                item_txt = re.sub(r"^\d+\.\s+", "", lines[i].strip())
+                items.append(f"<li>{render_inline(item_txt)}</li>")
+                i += 1
+            out.append(f'<ol>{"".join(items)}</ol>')
+            continue
         para = []
-        while i < n and lines[i].strip() and not re.match(r"^(#|<!--|\$\$|[-*]\s+|\{\{widget:)", lines[i].strip()):
+        while i < n and lines[i].strip() and not re.match(r"^(#|<!--|\$\$|:::|[-*]\s+|\d+\.\s+|\{\{widget:)", lines[i].strip()):
             para.append(lines[i].strip())
             i += 1
         out.append(f'<p>{render_inline(" ".join(para))}</p>')

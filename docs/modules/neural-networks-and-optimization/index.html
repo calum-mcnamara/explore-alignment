@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neural Networks and Optimization — Explore Alignment</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+  <link rel="stylesheet" href="../../assets/styles/main.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('ea-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+<div class="book-shell">
+  <aside class="sidebar-primary" id="sidebar-primary" aria-label="Book navigation">
+  <div class="sidebar-top">
+    <a class="book-brand" href="../../index.html">
+      <div class="book-emblem" aria-hidden="true">◇</div>
+      <div class="book-brand-text">
+        <div class="book-brand-title">Explore Alignment</div>
+        <div class="book-brand-sub">Interactive Textbook</div>
+      </div>
+    </a>
+    <div class="sidebar-search-wrap">
+      <input type="search" id="sidebar-search" class="sidebar-search" placeholder="Search chapters..." aria-label="Search chapters" />
+      <kbd class="search-kbd">/</kbd>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-root">
+      <a class="nav-link nav-root-link" href="../../index.html">Explore Alignment</a>
+    </div>
+    <div class="nav-part"><div class="nav-part-title">Part I · Foundations</div><ul class="nav-list"><li class="nav-item" data-search="neural networks and optimization neural networks loss functions gradient descent"><a class="nav-link is-active" href="../../modules/neural-networks-and-optimization/index.html">Neural Networks and Optimization</a></li><li class="nav-item" data-search="transformers and pretraining transformers attention pretraining"><a class="nav-link" href="../../modules/transformers-and-pretraining/index.html">Transformers and Pretraining</a></li><li class="nav-item" data-search="post-training sft rlhf dpo rlvr"><a class="nav-link" href="../../modules/post-training/index.html">Post-Training</a></li><li class="nav-item" data-search="specification and generalization goodhart&#x27;s law outer alignment inner alignment"><a class="nav-link" href="../../modules/specification-and-generalization/index.html">Specification and Generalization</a></li></ul></div><div class="nav-part"><div class="nav-part-title">Part II · Preferences, Rewards, and Optimization Failure</div><ul class="nav-list"><li class="nav-item" data-search="learning from human preferences rlhf dpo bradley-terry"><a class="nav-link" href="../../modules/preference-learning/index.html">Learning from Human Preferences</a></li><li class="nav-item" data-search="incentives &amp; reward tampering causal influence diagrams reward tampering"><a class="nav-link" href="../../modules/incentives-and-tampering/index.html">Incentives &amp; Reward Tampering</a></li></ul></div><div class="nav-part"><div class="nav-part-title">Part III · Agency, Goals, and Strategic Risk</div><ul class="nav-list"><li class="nav-item" data-search="instrumental convergence &amp; power-seeking power mdps orthogonality"><a class="nav-link" href="../../modules/instrumental-convergence/index.html">Instrumental Convergence &amp; Power-Seeking</a></li><li class="nav-item" data-search="deception, scheming, and corrigibility scheming off-switch game corrigibility"><a class="nav-link" href="../../modules/deception-and-corrigibility/index.html">Deception, Scheming, and Corrigibility</a></li></ul></div><div class="nav-part"><div class="nav-part-title">Part IV · Transparency, Oversight, and Measurement</div><ul class="nav-list"><li class="nav-item" data-search="mechanistic interpretability &amp; representations superposition circuits steering"><a class="nav-link" href="../../modules/interpretability/index.html">Mechanistic Interpretability &amp; Representations</a></li><li class="nav-item" data-search="scalable oversight, cot monitoring, and control debate cot ai control"><a class="nav-link" href="../../modules/oversight-and-control/index.html">Scalable Oversight, CoT Monitoring, and Control</a></li><li class="nav-item" data-search="alignment evaluation as measurement construct validity llm-as-a-judge"><a class="nav-link" href="../../modules/eval-as-measurement/index.html">Alignment Evaluation as Measurement</a></li></ul></div><div class="nav-part"><div class="nav-part-title">Part V · Normative Alignment &amp; Living with Advanced AI</div><ul class="nav-list"><li class="nav-item" data-search="alignment to what? and whose values? gabriel (2020) social choice veil of ignorance"><a class="nav-link" href="../../modules/normative-pluralism/index.html">Alignment to What? And Whose Values?</a></li><li class="nav-item" data-search="relationships, multi-agent dynamics, and structural risk multi-agent gradual disempowerment"><a class="nav-link" href="../../modules/structural-risk/index.html">Relationships, Multi-Agent Dynamics, and Structural Risk</a></li></ul></div>
+  </nav>
+</aside>
+
+  <div class="book-main-col">
+    <header class="topbar">
+      <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle chapter sidebar" title="Toggle sidebar">☰</button>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark mode">◐</button>
+      </div>
+    </header>
+
+    <div class="content-wrap">
+      <main class="article-main">
+        <article class="book-article">
+          <h1 class="page-title">Neural Networks and Optimization</h1>
+          <p class="page-author">Chapter 1 · Foundations</p>
+          <h2 id="functions-loss-and-overfitting">Functions, Loss, and Overfitting</h2>
+<p>Start with a basic prediction task: predicting the price of a house from its square footage, given ten past sales. A prediction task like this is the search for a <em>function</em> $f : \mathcal{X} \to \mathcal{Y}$ mapping inputs (square footage) to outputs (price).</p>
+<p>There are far too many functions from $\mathbb{R}$ to $\mathbb{R}$ to search over all of them—their cardinality is $|\mathcal{Y}|^{|\mathcal{X}|}$, strictly greater than the continuum. To make the search tractable, we restrict ourselves to a specific family of functions, introducing an <em>inductive bias</em>. Start with straight lines:</p>
+<div class="math-block">$$f(x) = \phi_0 + \phi_1 x.$$</div>
+<p>Here $\phi_0$ is the intercept and $\phi_1$ is the slope. Together, these are the model's <em>parameters</em>, denoted jointly by $\boldsymbol{\phi}$. Fitting a <em>model</em> to data means finding values of $\boldsymbol{\phi}$ that do well on our dataset $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^n$.</p>
+<p>To measure how badly a choice of parameters does, we define a <em>loss function</em> $L[\boldsymbol{\phi}]$—here, the <em>least squares loss</em>, summing the squared gaps (residuals) between predictions and true prices:</p>
+<div class="math-block">$$L[\boldsymbol{\phi}] := \sum_{i=1}^n (\phi_0 + \phi_1 x_i - y_i)^2.$$</div>
+<p>For a straight line, setting the partial derivatives $\partial L / \partial \phi_0$ and $\partial L / \partial \phi_1$ to zero yields a clean closed-form optimum ($\phi_0 \approx 47.6$, $\phi_1 \approx 0.151$, with $L[\boldsymbol{\phi}] \approx 1{,}584$).</p>
+<p>Why stop at a straight line if its fit isn't exact? By the polynomial interpolation theorem, a degree-9 polynomial passes through all ten houses with zero training loss ($L[\boldsymbol{\phi}] = 0$). Use <strong>Interactive Figure 1</strong> below to compare manual lines, the least-squares optimum, a constant model (<em>underfitting</em>), and the degree-9 polynomial (<em>overfitting</em>):</p>
+<section class="lab-shell" data-widget="linear-fit-lab"></section>
+<p>Notice the failure at both extremes. The constant model <em>underfits</em>—it is too simple to capture the trend on either training or unseen data. The degree-9 polynomial <em>overfits</em>—it memorizes the ten training points, swinging wildly between and beyond them (even predicting absurd prices just outside the data). That is why in practice we split $\mathcal{D}$ into a <em>training set</em> and a <em>test set</em>, and tolerate nonzero training loss in exchange for generalization. <em>(One of the central mysteries of modern deep learning is that giant neural networks appear to overfit massively by classical standards yet still generalize well.)</em></p>
+<p>Nothing here requires a single input variable. If each house is described by $D$ features—size, age, bedrooms, and so on—the input becomes a vector $\mathbf{x} = [x_1, \dots, x_D] \in \mathbb{R}^D$, and linear regression generalizes to a <em>hyperplane</em>:</p>
+<div class="math-block">$$f(\mathbf{x}) = \phi_0 + \phi_1 x_1 + \dots + \phi_D x_D = \phi_0 + [\phi_1, \dots, \phi_D] \cdot \mathbf{x}.$$</div>
+<p>Adding a house's age alongside size drops the training loss on our ten houses from $1{,}584$ to $364$ (roughly $+\$151$ per square foot and $-\$770$ per year of age)—though as before, the real test is whether the extra variable helps on unseen test data. Keep your eye on that expression $\phi_0 + \mathbf{w} \cdot \mathbf{x}$ (a weighted sum plus a constant): it is the basic building block of neural networks.</p>
+<details class="refresher"><summary>Math Refresher: Vectors and Dot Products</summary><div class="refresher-body"><p>You can think of a vector $\mathbf{x} = [x_1, \dots, x_D]$ as a list of $D$ real numbers—or geometrically as an arrow in $D$-dimensional space whose components give its coordinates along each axis.</p>
+<p>Given two vectors $\mathbf{a} = [a_1, \dots, a_D]$ and $\mathbf{b} = [b_1, \dots, b_D]$ of the same length, their <em>dot product</em> multiplies them component by component and sums the results:</p>
+<div class="math-block">$$\mathbf{a} \cdot \mathbf{b} := \sum_{i=1}^D a_i b_i.$$</div>
+<p>For example, $[2, 3] \cdot [4, 5] = (2 \cdot 4) + (3 \cdot 5) = 23$.</p></div></details>
+<h2 id="shallow-neural-networks">Shallow Neural Networks</h2>
+<p>Now consider a different dataset: twenty similar-sized houses at varying distances from a city centre. Prices drop steeply over the first couple of miles, fall more gently further out, and then level off. A straight line systematically misses this curve (loss $L[\boldsymbol{\phi}] \approx 204{,}495$) and eventually predicts <em>negative</em> prices beyond $13.5$ miles. The problem isn't a missing variable—the relationship itself is nonlinear, so a linear inductive bias is the wrong one.</p>
+<p>A <em>shallow neural network</em> gives us flexible nonlinear functions out of the exact linear building block we already have, plus one new ingredient. With one input $x$ and three <em>hidden units</em>, it looks like:</p>
+<div class="math-block">$$f(x) = \phi_0 + \phi_1\,\mathrm{ReLU}(\theta_{10} + \theta_{11}x) + \phi_2\,\mathrm{ReLU}(\theta_{20} + \theta_{21}x) + \phi_3\,\mathrm{ReLU}(\theta_{30} + \theta_{31}x).$$</div>
+<p>This runs in three steps:</p>
+<ol><li>Compute three linear functions of the input: $\theta_{k0} + \theta_{k1}x$ for $k = 1, 2, 3$.</li><li>Pass each through the <em>activation function</em> $\mathrm{ReLU}(z) := \max(0, z)$, which leaves positive numbers alone and clips negative numbers to $0$. The results $h_k = \mathrm{ReLU}(\theta_{k0} + \theta_{k1}x)$ are the network's <em>hidden units</em> (or <em>neurons</em>).</li><li>Combine the hidden units with one final linear regression: $f(x) = \phi_0 + \phi_1 h_1 + \phi_2 h_2 + \phi_3 h_3$.</li></ol>
+<p>The slopes ($\theta_{k1}, \phi_k$) are called <em>weights</em>, and the intercepts ($\theta_{k0}, \phi_0$) are called <em>biases</em> (unrelated to inductive bias). Why is $\mathrm{ReLU}$ essential? Without it, a linear combination of linear functions collapses right back into a single straight line. $\mathrm{ReLU}$ bends each hidden unit at a single <em>joint</em> (where $\theta_{k0} + \theta_{k1}x = 0$), leaving it flat on one side and sloped on the other. Summing $K$ such bent lines produces a piecewise-linear function with up to $K$ joints and $K + 1$ <em>linear regions</em>.</p>
+<p>Compare a straight line against 3-unit and 5-unit shallow networks on our twenty houses in <strong>Interactive Figure 2</strong>—and drag the joints in the 3-unit network to see how moving where the hidden units bend changes both the curve and the loss:</p>
+<section class="lab-shell" data-widget="relu-joints-lab"></section>
+<p>Nobody tells the network where to place its joints; it finds them by minimizing $L[\boldsymbol{\phi}]$. Adding hidden units lets the function bend more finely (from $L \approx 933$ with 3 units to $L \approx 262$ with 5). Indeed, the <em>universal approximation theorem</em> shows that with enough hidden units, a shallow network can approximate any continuous function on a bounded domain arbitrarily closely.</p>
+<p>Notice what the theorem does <em>not</em> guarantee: it says good parameters exist, not how to find them or whether the resulting function will generalize without overfitting. And unlike linear regression, setting the partial derivatives of $L[\boldsymbol{\phi}]$ to zero for a neural network gives equations with no closed-form solution. Instead, we have to <em>search</em> for good parameters step by step.</p>
+<p><em>(The same recipe scales cleanly to higher dimensions: for $\mathbf{x} \in \mathbb{R}^D$, each hidden unit computes $h_k = \mathrm{ReLU}(\theta_{k0} + \boldsymbol{\theta}_k \cdot \mathbf{x})$—a hyperplane bent along a line—and multiple outputs simply add parallel linear combinations on top of the hidden layer.)</em></p>
+<h2 id="deep-neural-networks">Deep Neural Networks</h2>
+<p>A shallow network has a single hidden layer between its inputs and its output. A <em>deep</em> neural network simply repeats the same recipe: instead of feeding the hidden layer straight into the output, we feed it into <em>another</em> hidden layer, and then another, for $L$ layers in all.</p>
+<p>Writing this out component by component gets unwieldy quickly, so we collect each layer's weights into a matrix $\mathbf{W}^{(\ell)}$ and its biases into a vector $\mathbf{b}^{(\ell)}$. Starting from $\mathbf{h}^{(0)} = \mathbf{x}$, each hidden layer computes a bundle of linear combinations and applies $\mathrm{ReLU}$ to every entry:</p>
+<div class="math-block">$$\mathbf{h}^{(\ell)} = \mathrm{ReLU}\!\bigl(\mathbf{b}^{(\ell)} + \mathbf{W}^{(\ell)}\mathbf{h}^{(\ell-1)}\bigr), \qquad \ell = 1, \dots, L,$$</div>
+<p>before a final linear layer produces the network's output:</p>
+<div class="math-block">$$f(\mathbf{x}) = \mathbf{b}^{(L+1)} + \mathbf{W}^{(L+1)}\mathbf{h}^{(L)}.$$</div>
+<p>Why bother stacking layers, if the universal approximation theorem already tells us a single shallow layer can approximate any continuous function? Because <em>depth is vastly more efficient than width</em>. In a shallow network, each hidden unit adds one more bend to the input space, so $K$ units give at most $K + 1$ linear regions. In a deep network, the second hidden layer takes the already-bent output of the first layer and bends <em>it</em> again—in effect folding the input space onto itself. Because folds compose, the number of linear regions can grow <em>exponentially</em> with depth rather than linearly with width.</p>
+<p>Depth also lets a network build <em>hierarchical</em> representations: early layers detect simple local patterns, and deeper layers combine those patterns into richer ones. Notice, however, that this same compositional power carries a cost we will return to throughout this book. With every layer of learned weights and nonlinear folds, it becomes much harder to read off <em>what</em> function the network has actually learned just by inspecting its parameters $\boldsymbol{\phi}$.</p>
+<h2 id="gradient-descent">Gradient Descent</h2>
+<p>We now have a flexible family of functions, and a loss $L[\boldsymbol{\phi}]$ measuring how poorly any parameter setting $\boldsymbol{\phi}$ fits our data. What we still lack is a way to <em>find</em> good parameters. As noted earlier, setting the partial derivatives of $L[\boldsymbol{\phi}]$ to zero for a neural network yields equations with no closed-form solution. Instead, we search for a minimum step by step.</p>
+<p>The basic algorithm for doing this is <em>gradient descent</em>. Picture the loss $L[\boldsymbol{\phi}]$ as a landscape hovering over the space of parameters—a smooth bowl in the case of linear regression, and a rugged terrain of valleys, ridges, and flat saddle points in the case of a neural network. Standing at our current parameters $\boldsymbol{\phi}_t$, we cannot see the whole terrain at once, but we <em>can</em> measure the slope right beneath our feet.</p>
+<p>That local slope is given by the <em>gradient</em>, $\nabla L[\boldsymbol{\phi}_t]$: the vector of all partial derivatives of the loss with respect to each parameter in $\boldsymbol{\phi}$. A standard fact of multivariable calculus is that $\nabla L[\boldsymbol{\phi}_t]$ points in the direction of steepest <em>ascent</em>. To go downhill, then, we simply take a small step in the <em>opposite</em> direction:</p>
+<div class="math-block">$$\boldsymbol{\phi}_{t+1} = \boldsymbol{\phi}_t - \alpha\,\nabla L[\boldsymbol{\phi}_t].$$</div>
+<p>Here $\alpha &gt; 0$ is the <em>learning rate</em>, which controls how large a step we take. If $\alpha$ is too small, descent crawls; if $\alpha$ is too large, each step overshoots the bottom of the valley and the loss can bounce wildly or blow up altogether. Try both landscapes—and experiment with $\alpha$ and the starting point—in <strong>Interactive Figure 3</strong>:</p>
+<section class="lab-shell" data-widget="gradient-descent-lab"></section>
+<p>In practice, real datasets are far too large to compute the exact gradient over every datapoint at every step. If $\mathcal{D}$ contains millions of examples—or, for a language model, trillions of words—summing over all of them just to take one step would be hopelessly slow. Instead, we use <em>stochastic gradient descent</em> (SGD): at each step, we sample a small random <em>mini-batch</em> of examples, compute the gradient of the loss on that batch alone, and update $\boldsymbol{\phi}$ accordingly.</p>
+<p>That gives us a noisy estimate of the true downhill direction. Surprisingly, the noise isn't merely a price we pay for speed: in high-dimensional non-convex landscapes, a bit of randomness can shake the search out of narrow traps and tends to guide parameters toward broader, flatter valleys that generalize better to unseen data. (Modern training typically pairs mini-batches with adaptive variants such as <em>Adam</em>, which adjust step sizes per parameter using running averages of past gradients—same downhill idea, smoother navigation.)</p>
+<h2 id="backpropagation">Backpropagation</h2>
+<p>Gradient descent leaves one practical question unanswered: how do we actually <em>compute</em> $\nabla L[\boldsymbol{\phi}]$? A modern language model has billions of parameters. Computing $\partial L / \partial \phi$ one parameter at a time—say, by nudging each weight slightly and re-running the network—would require billions of forward passes for a single gradient step.</p>
+<p><em>Backpropagation</em> solves this. Despite its reputation as something arcane, backpropagation is nothing more than the <em>chain rule of calculus</em>, organized so that we never compute the same intermediate derivative twice.</p>
+<p>To see the idea without matrix clutter, trace a tiny two-weight chain on a single datapoint $(x, y)$:</p>
+<div class="math-block">$$x \;\xrightarrow{\;\times w_1\;}\; a = w_1 x \;\xrightarrow{\;\mathrm{ReLU}\;}\; h = \mathrm{ReLU}(a) \;\xrightarrow{\;\times w_2\;}\; \hat{y} = w_2 h \;\longrightarrow\; L = (\hat{y} - y)^2.$$</div>
+<p>Computing the gradients happens in two sweeps:</p>
+<ul><li><strong>Forward pass:</strong> Push the input $x$ left to right, computing and saving each intermediate value ($a$, $h$, $\hat{y}$) and the final loss $L$.</li><li><strong>Backward pass:</strong> Start at the loss and work right to left, multiplying by each step's local derivative as you go.</li></ul>
+<p>At the end of the chain, we immediately get $\partial L / \partial \hat{y} = 2(\hat{y} - y)$. One step left gives the gradient for $w_2$:</p>
+<div class="math-block">$$\frac{\partial L}{\partial w_2} = \frac{\partial L}{\partial \hat{y}} \cdot \frac{\partial \hat{y}}{\partial w_2} = 2(\hat{y} - y)\,h.$$</div>
+<p>Continuing left through $h$ and $a$—reusing $\partial L / \partial \hat{y}$ rather than starting over—gives the gradient for $w_1$:</p>
+<div class="math-block">$$\frac{\partial L}{\partial w_1} = \frac{\partial L}{\partial \hat{y}} \cdot \frac{\partial \hat{y}}{\partial h} \cdot \frac{\partial h}{\partial a} \cdot \frac{\partial a}{\partial w_1} = 2(\hat{y} - y) \cdot w_2 \cdot \mathrm{ReLU}&#x27;(a) \cdot x.$$</div>
+<p>That is the entire trick. By caching the forward activations and passing error signals backward layer by layer, a single forward pass followed by a single backward pass computes <em>every</em> partial derivative in $\nabla L[\boldsymbol{\phi}]$ at once—at roughly twice the cost of evaluating the network once, regardless of whether it has ten parameters or ten billion.</p>
+<p>Notice one telling detail in that last equation: the factor $\mathrm{ReLU}&#x27;(a)$ is $1$ whenever $a &gt; 0$ and $0$ whenever $a &lt; 0$. On the positive side, gradients flow backward without shrinking (a major reason $\mathrm{ReLU}$ replaced older saturating activations like sigmoid in deep networks); on the negative side, the gradient is cut to zero, meaning that unit stays inactive for that example.</p>
+<p>We now have the complete engine of modern deep learning in view: a deep composition of linear maps and nonlinearities, shaped by stochastic gradient descent via backpropagation to minimize a chosen loss $L[\boldsymbol{\phi}]$. Two questions immediately follow—one architectural, one about alignment. First, how do we adapt this machinery from fixed tables of numbers (like a house's size and age) to variable-length sequences of language? That is the subject of Chapter 2. Second, when gradient descent finds <em>some</em> setting of billions of parameters that drives training loss down, what guarantees that the function it settled on—and the internal representations it built—will behave as we intended outside the training data? That question will stay with us for the rest of the book.</p>
+        </article>
+
+        <nav class="pager-nav" aria-label="Chapter navigation">
+          <a class="pager-card pager-prev" href="../../index.html"><span class="pager-dir">← Previous</span><span class="pager-title">Explore Alignment</span></a>
+          <a class="pager-card pager-next" href="../transformers-and-pretraining/index.html"><span class="pager-dir">Next →</span><span class="pager-title">Transformers and Pretraining</span></a>
+        </nav>
+
+        <footer class="book-footer">
+          Explore Alignment · Calum McNamara
+        </footer>
+      </main>
+
+      <aside class="sidebar-secondary" aria-label="On this page">
+        <div class="toc-sticky">
+          <div class="toc-heading">≡ Contents</div>
+          <ul class="toc-list"><li class="toc-item toc-lvl-2"><a href="#functions-loss-and-overfitting">Functions, Loss, and Overfitting</a></li><li class="toc-item toc-lvl-2"><a href="#shallow-neural-networks">Shallow Neural Networks</a></li><li class="toc-item toc-lvl-2"><a href="#deep-neural-networks">Deep Neural Networks</a></li><li class="toc-item toc-lvl-2"><a href="#gradient-descent">Gradient Descent</a></li><li class="toc-item toc-lvl-2"><a href="#backpropagation">Backpropagation</a></li></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+<script src="../../assets/js/book.js"></script>
+<script src="../../assets/js/widgets/linear-fit-lab.js"></script>
+<script src="../../assets/js/widgets/relu-joints-lab.js"></script>
+<script src="../../assets/js/widgets/gradient-descent-lab.js"></script>
+</body>
+</html>

@@ -316,10 +316,167 @@ a:hover {
   font-style: italic;
 }
 
+.book-article ul,
+.book-article ol {
+  margin: 0 0 1.2rem;
+  padding-left: 1.5rem;
+  color: var(--ink-secondary);
+}
+
+.book-article li {
+  margin-bottom: 0.4rem;
+}
+
+.book-article strong {
+  color: var(--ink);
+}
+
 .math-block {
   margin: 1.25rem 0;
   overflow-x: auto;
   text-align: center;
+}
+
+/* Collapsible Math Refresher */
+.refresher {
+  margin: 1.4rem 0;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--bg-sidebar);
+  overflow: hidden;
+}
+
+.refresher summary {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.refresher-body {
+  padding: 0.25rem 1rem 0.9rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.94rem;
+}
+
+.refresher-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Interactive Figures */
+.lab-shell {
+  margin: 1.75rem 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-sidebar);
+  overflow: hidden;
+}
+
+.lab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.lab-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lab-body {
+  padding: 1rem;
+}
+
+.lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lab-tab,
+.lab-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.lab-tab.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.lab-btn:hover,
+.lab-tab:hover:not(.is-active) {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.25rem;
+  align-items: flex-end;
+  margin-top: 0.85rem;
+}
+
+.lab-slider {
+  flex: 1 1 175px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.lab-slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.lab-mono {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.lab-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.lab-stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.4rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.lab-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
 }
 
 /* Right Secondary TOC Sidebar */
