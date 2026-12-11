@@ -479,6 +479,164 @@ a:hover {
   border-radius: 6px;
 }
 
+/* Chapter 2 Attention & Token Lab Helpers */
+.lab-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.tok-strip-label {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.tok-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.95rem;
+}
+
+.tok-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.35rem 0.58rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.tok-chip:hover {
+  border-color: var(--accent);
+}
+
+.tok-chip.is-selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.tok-chip.is-selected .tok-chip-wt {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tok-chip-word {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.tok-chip-wt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.attn-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.attn-bar-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 56px 66px;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.attn-bar-row.is-pruned {
+  opacity: 0.38;
+}
+
+.attn-bar-tok {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tok-pick-btn {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.22rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tok-pick-btn:hover {
+  border-color: var(--accent);
+}
+
+.attn-track {
+  height: 16px;
+  background: var(--bg-subtle);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.attn-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.18s ease;
+}
+
+.attn-score {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.stream-box {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  padding: 0.85rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+
+.gen-tok {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+  padding: 0.04rem 0.12rem;
+  border-radius: 3px;
+}
+
+.stream-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  margin-left: 2px;
+}
+
 /* Right Secondary TOC Sidebar */
 .sidebar-secondary {
   width: 230px;
