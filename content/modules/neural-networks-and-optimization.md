@@ -1,10 +1,10 @@
 ## Functions, Loss, and Overfitting
 
-Start with a basic prediction task: predicting the price of a house from its square footage, given ten past sales. A prediction task like this is the search for a *function* $f : \mathcal{X} \to \mathcal{Y}$ mapping inputs (square footage) to outputs (price).
+Let's start simply. Imagine that we're trying to carry out some basic prediction task&mdashsay, we're trying to predict the price of a house, based on its from its square footage. Imagine that we also have the data to below work with. 
 
-There are far too many functions from $\mathbb{R}$ to $\mathbb{R}$ to search over all of them—their cardinality is $|\mathcal{Y}|^{|\mathcal{X}|}$, strictly greater than the continuum. To make the search tractable, we restrict ourselves to a specific family of functions, introducing an *inductive bias*. Start with straight lines:
+A prediction task like this is the search for a *function* $f : \mathcal{X} \to \mathcal{Y}$ mapping inputs (square footage) to outputs (price).
 
-$$f(x) = \phi_0 + \phi_1 x.$$
+There are far too many functions from $\mathbb{R}$ to $\mathbb{R}$ to search over all of them—their cardinality is $|\mathcal{Y}|^{|\mathcal{X}|}$, strictly greater than the continuum. To make the search tractable, we restrict ourselves to a specific family of functions, introducing an *inductive bias*. Start with straight lines: $f(x) = \phi_0 + \phi_1 x.$
 
 Here $\phi_0$ is the intercept and $\phi_1$ is the slope. Together, these are the model's *parameters*, denoted jointly by $\boldsymbol{\phi}$. Fitting a *model* to data means finding values of $\boldsymbol{\phi}$ that do well on our dataset $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^n$.
 
